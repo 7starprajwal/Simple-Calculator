@@ -2,32 +2,53 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cricket Team App</title>
-    <link rel="stylesheet" href="index.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IPL Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
 
     <header>
-        <h1>Cricket Team Management</h1>
+        <h1>IPL Dashboard</h1>
+        <p>HTML + CSS + JavaScript Only</p>
     </header>
 
-    <!-- Add Player Form -->
-    <div class="form-container">
-        <h2>Add Player</h2>
-        <input type="text" id="name" placeholder="Player Name">
-        <input type="number" id="age" placeholder="Age">
-        <input type="text" id="role" placeholder="Role (Batsman, Bowler...)">
-        <input type="text" id="country" placeholder="Country">
-        <button id="addBtn">Add Player</button>
-    </div>
+    <div class="container">
 
-    <!-- Player List -->
-    <div class="player-list">
-        <h2>Team Players</h2>
-        <div id="teamContainer"></div>
+        <!-- Teams Section -->
+        <section class="teams">
+            <h2>Teams & Standings</h2>
+            <div id="teamCards" class="card-grid"></div>
+        </section>
+
+        <!-- Recent Matches -->
+        <section class="matches">
+            <h2>Recent Matches</h2>
+            <div id="matchList"></div>
+        </section>
+
+        <!-- Stats -->
+        <section class="stats">
+            <h2>Top Stats</h2>
+
+            <div class="stat-section">
+                <h3>Top Run Scorers</h3>
+                <ul id="runList"></ul>
+            </div>
+
+            <div class="stat-section">
+                <h3>Top Wicket Takers</h3>
+                <ul id="wicketList"></ul>
+            </div>
+
+            <div class="stat-section">
+                <h3>Win Distribution</h3>
+                <canvas id="pieChart" width="250" height="250"></canvas>
+            </div>
+
+        </section>
     </div>
 
     <script src="script.js"></script>
