@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ritambhara 2026 - Prize Distribution</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <!-- Main Dashboard -->
+    <div id="main-container" class="main-container">
+
+        <div class="header">
+            <div class="title-container">
+                <h1>🎉Sri Siddhartha School of Engineering, Tumkur🎉</h1>
+                <div class="flames"></div>
+            </div>
+
+            <p>
+                Annual Inter-College Cultural Fest <br>
+                <span class="fest-text">🎉 Ritambhara 2026 🎉</span>
+            </p>
+        </div>
+
+
+        <div id="events-section">
+            <h2>Prize Distribution Events</h2>
+            <div class="events-grid" id="events-grid"></div>
+        </div>
+
+        <!-- Displaying the teams -->
+        <div id="team-section" class="team-section">
+            <h2 id="event-title"></h2>
+            <div class="team-buttons" id="team-buttons"></div>
+            <div class="position-buttons" id="position-buttons">
+                <button id="first-btn" class="pos-btn">🥇 1st Prize</button>
+                <button id="second-btn" class="pos-btn">🥈 2nd Prize</button>
+            </div>
+            <button class="home-btn" onclick="goHome()">HOME</button>
+        </div>
+        <!-- Displaying the teams END Point -->
+    </div>
+    <!-- Main Dashboard End Point-->
+
+    <!-- Winner Page (Hidden Initially) -->
+
+    <div id="winner-container" class="winner-container">
+        <canvas id="canvas"> </canvas>
+        <div class="flowers" id="flowers"></div>
+        <div class="content">
+            <div class="marquee" id="marquee"></div>
+
+            <div class="winner-details">
+                <canvas id="card-canvas"></canvas>
+                <h1 id="team-name"></h1>
+                <h2 id="position"></h2>
+                <p id="event-name"></p>
+                <div id="team-members" class="members-list"></div>
+
+            </div>
+        </div>
+        <button class="home-btn" onclick="goHome()">HOME</button>
+        <button id="back-btn" class="back-btn" onclick="backDashboard()">← Dashboard</button>
+
+    </div>
+    <!-- Winner Page (End Point) -->
+
+    <script src="script.js"></script>
+</body>
+
+</html>
