@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Web_Page</title>
+
+    <!-- Link CSS File -->
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+
+    <div class="bg-container">
+
+        <div class="input-card">
+            <label>Name:</label>
+            <input type="text" id="name-text" placeholder="Enter your name">
+
+            <label>USN:</label>
+            <input type="text" id="usn-text" placeholder="Enter your USN">
+
+            <p id="successfully"></p>
+
+            <div class="button1">
+                <button id="save" type="button">Save</button>
+            </div>
+
+            <label>Search USN:</label>
+            <input type="text" id="searchUSN" placeholder="Enter any part of USN">
+
+            <div class="button3">
+                <button id="searchBtn" type="button">Search</button>
+            </div>
+        </div>
+
+        <div class="button2">
+            <button id="display" type="button">Show Record</button>
+        </div>
+
+        <p id="countBox"></p>
+
+        <div class="result-container" id="result" style="display:none;">
+            <table id="recordTable">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>USN</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Link JavaScript File -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
