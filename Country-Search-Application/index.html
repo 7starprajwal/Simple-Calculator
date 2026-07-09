@@ -4,18 +4,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Country Search – Offline Method</title>
+    <title>Cricket Team App</title>
     <link rel="stylesheet" href="index.css">
 </head>
 
 <body>
 
     <header>
-        <h1>Country Search</h1>
-        <input type="text" id="searchBox" placeholder="Search country...">
+        <h1>Cricket Team Management</h1>
     </header>
 
-    <div class="container" id="countryList"></div>
+    <!-- Add Player Form -->
+    <div class="form-container">
+        <h2>Add Player</h2>
+        <input type="text" id="name" placeholder="Player Name">
+        <input type="number" id="age" placeholder="Age">
+        <input type="text" id="role" placeholder="Role (Batsman, Bowler...)">
+        <input type="text" id="country" placeholder="Country">
+        <button id="addBtn">Add Player</button>
+    </div>
+
+    <!-- Player List -->
+    <div class="player-list">
+        <h2>Team Players</h2>
+        <div id="teamContainer"></div>
+    </div>
 
     <script src="script.js"></script>
 </body>

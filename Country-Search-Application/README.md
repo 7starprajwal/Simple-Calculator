@@ -1,17 +1,16 @@
-# 🌍 Country Search Application
+# 🏏 Cricket Team Management System
 
-A responsive web application built using **HTML**, **CSS**, and **JavaScript** that allows users to search and explore country information through a simple and interactive interface.
+A simple and interactive web application developed using **HTML5**, **CSS3**, and **JavaScript** for managing cricket team players. The application allows users to add player details and organize team information through an easy-to-use interface.
 
 ---
 
 ## ✨ Features
 
-- Search countries instantly
-- Dynamic search functionality
+- Add new players
+- Display team players
 - Responsive user interface
-- Clean and simple design
-- Fast filtering of country data
-- User-friendly experience
+- Simple and clean design
+- Easy player management
 
 ---
 
@@ -26,7 +25,7 @@ A responsive web application built using **HTML**, **CSS**, and **JavaScript** t
 ## 📂 Project Structure
 
 ```
-Country-Search-Application/
+Cricket-Team-Management-System/
 │
 ├── index.html
 ├── style.css
@@ -41,7 +40,7 @@ Country-Search-Application/
 1. Clone the repository
 
 ```bash
-git clone https://github.com/7starprajwal/Country-Search-Application.git
+git clone https://github.com/7starprajwal/Cricket-Team-Management-System.git
 ```
 
 2. Open the project folder.
@@ -50,12 +49,13 @@ git clone https://github.com/7starprajwal/Country-Search-Application.git
 
 ---
 
-## 📌 Features Included
+## 📌 Functionalities
 
-- Country Search
-- Real-time Filtering
-- Responsive Layout
-- Interactive UI
+- Add player details
+- Store player information
+- Display player cards
+- Manage team members
+- Interactive user interface
 
 ---
 
@@ -63,25 +63,26 @@ git clone https://github.com/7starprajwal/Country-Search-Application.git
 
 This project helped in understanding:
 
-- DOM Manipulation
+- HTML Forms
+- CSS Layout and Styling
+- JavaScript DOM Manipulation
 - Event Handling
-- JavaScript Arrays
-- Search Filtering
 - Dynamic Content Rendering
-- Responsive Web Design
+- CRUD Operations (Create and Read)
 
 ---
 
 ## 🔮 Future Enhancements
 
-- Country Flags
-- Capital City
-- Population Details
-- Region Filter
+- Edit Player Details
+- Delete Player
+- Search Players
+- Filter by Role
+- Team Statistics
+- LocalStorage Support
+- Player Images
 - Dark Mode
-- API Integration
-- Favorites
-- Pagination
+- Responsive Dashboard
 
 ---
 
@@ -97,4 +98,4 @@ GitHub: https://github.com/7starprajwal
 
 ---
 
-## ⭐ If you like this project, don't forget to star the repository.
+## ⭐ If you found this project useful, don't forget to star the repository.

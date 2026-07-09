@@ -1,63 +1,66 @@
-// Your country data
-const countries = [{
-        "name": "India",
-        "capital": "New Delhi",
-        "region": "Asia",
-        "population": 1380004385,
-        "flag": "https://flagcdn.com/in.svg"
-    },
-    {
-        "name": "United States",
-        "capital": "Washington D.C.",
-        "region": "Americas",
-        "population": 331002651,
-        "flag": "https://flagcdn.com/us.svg"
-    },
-    {
-        "name": "Australia",
-        "capital": "Australia",
-        "region": "Oceania",
-        "population": 25687041,
-        "flag": "https://flagcdn.com/au.svg"
-    },
-    {
-        "name": "United Kingdom",
-        "capital": "London",
-        "region": "Europe",
-        "population": 67886011,
-        "flag": "https://flagcdn.com/gb.svg"
+const nameInput = document.getElementById("name");
+const ageInput = document.getElementById("age");
+const roleInput = document.getElementById("role");
+const countryInput = document.getElementById("country");
+const teamContainer = document.getElementById("teamContainer");
+const addBtn = document.getElementById("addBtn");
+
+let team = [];
+
+// Add Player
+addBtn.addEventListener("click", () => {
+    const name = nameInput.value.trim();
+    const age = ageInput.value.trim();
+    const role = roleInput.value.trim();
+    const country = countryInput.value.trim();
+
+    if (!name || !age || !role || !country) {
+        alert("Please fill all fields");
+        return;
     }
-];
 
-const countryList = document.getElementById("countryList");
-const searchBox = document.getElementById("searchBox");
+    const player = {
+        id: Date.now(),
+        name,
+        age,
+        role,
+        country
+    };
+    team.push(player);
 
-// Display all countries at start
-displayCountries(countries);
+    displayPlayers();
 
-function displayCountries(data) {
-    countryList.innerHTML = "";
+    // Clear inputs
+    nameInput.value = "";
+    ageInput.value = "";
+    roleInput.value = "";
+    countryInput.value = "";
+});
 
-    data.forEach(c => {
-        countryList.innerHTML += `
-            <div class="card">
-                <img src="${c.flag}" alt="Flag">
-                <h3>${c.name}</h3>
-                <p class="small">Capital: ${c.capital}</p>
-                <p class="small">Region: ${c.region}</p>
-                <p class="small">Population: ${c.population.toLocaleString()}</p>
+// Display Players
+function displayPlayers() {
+    teamContainer.innerHTML = "";
+
+    team.forEach(player => {
+        const card = document.createElement("div");
+        card.className = "player-card";
+
+        card.innerHTML = `
+            <div>
+                <span><strong>${player.name}</strong></span>
+                <span>Age: ${player.age}</span>
+                <span>Role: ${player.role}</span>
+                <span>Country: ${player.country}</span>
             </div>
+            <button class="removeBtn" onclick="removePlayer(${player.id})">Remove</button>
         `;
+
+        teamContainer.appendChild(card);
     });
 }
 
-// Search Filter
-searchBox.addEventListener("input", function() {
-    const text = this.value.toLowerCase();
-
-    const filtered = countries.filter(country =>
-        country.name.toLowerCase().includes(text)
-    );
-
-    displayCountries(filtered);
-});
+// Remove Player
+function removePlayer(id) {
+    team = team.filter(player => player.id !== id);
+    displayPlayers();
+}

@@ -1,48 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Bree+Serif&family=Caveat:wght@400;700&family=Lobster&family=Monoton&family=Open+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display+SC:ital,wght@0,400;0,700;1,700&family=Playfair+Display:ital,wght@0,400;0,700;1,700&family=Roboto:ital,wght@0,400;0,700;1,400;1,700&family=Source+Sans+Pro:ital,wght@0,400;0,700;1,700&family=Work+Sans:ital,wght@0,400;0,700;1,700&display=swap');
+
 body {
     margin: 0;
     font-family: Arial;
-    background: #eef1f7;
+    background: #f3f3f3;
 }
 
 header {
-    text-align: center;
-    background: #673ab7;
-    color: white;
+    background: #0b57d0;
     padding: 20px;
+    text-align: center;
+    color: white;
 }
 
-header input {
-    width: 60%;
-    padding: 12px;
-    border-radius: 5px;
-    border: none;
-    margin-top: 10px;
-    font-size: 16px;
-}
-
-.container {
+.form-container {
     width: 90%;
+    max-width: 400px;
+    background: white;
+    padding: 20px;
     margin: 20px auto;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 15px;
+    border-radius: 10px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
 }
 
-.card {
+.form-container input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.form-container button {
+    width: 100%;
+    padding: 10px;
+    background: #0b57d0;
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.player-list {
+    width: 90%;
+    max-width: 700px;
+    margin: auto;
+}
+
+.player-card {
     background: white;
     padding: 15px;
-    text-align: center;
-    border-radius: 10px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    margin-top: 10px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.15);
 }
 
-.card img {
-    width: 120px;
-    height: 80px;
-    object-fit: contain;
+.player-card span {
+    display: block;
 }
 
-.small {
-    color: #444;
-    font-size: 14px;
+.removeBtn {
+    background: #d00000;
+    padding: 6px 10px;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
 }
