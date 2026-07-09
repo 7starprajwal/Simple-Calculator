@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>VTU CSE — Student Performance Predictor</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+
+    <!-- CHART.JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js" defer></script>
+
+    <!-- jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+
+    <!-- APP JS -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" role="navigation">
+            <div class="brand-section">
+                <div class="logo">VTU</div>
+                <div class="brand-info">
+                    <h1>VTU CSE</h1>
+                    <small>2022 Scheme • Predictor</small>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-item active" data-target="dashboard">Dashboard</button>
+                <button class="nav-item" data-target="records">Records</button>
+                <button class="nav-item" data-target="reports">Reports</button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div>Designed by</div>
+                <div class="authors">Prajwal S (1HM23CS123)<br>Prajwal R (1HM23CS122)</div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOP BAR -->
+            <header class="top-bar">
+                <div class="search-container">
+                    <input id="searchInput" placeholder="Search by USN / Branch / Subject / Sem" />
+                </div>
+                <div class="top-bar-right">
+                    <label class="sort-label">Sort</label>
+                    <select id="sortSelect">
+                        <option value="newest">Newest</option>
+                        <option value="highest">Highest Score</option>
+                        <option value="lowest">Lowest Score</option>
+                        <option value="attendanceDesc">Attendance (High → Low)</option>
+                    </select>
+                </div>
+            </header>
+
+            <!-- DASHBOARD SCREEN -->
+            <section id="dashboard" class="view active">
+                <div class="content-grid">
+
+                    <!-- FORM CARD -->
+                    <section class="card form-card">
+                        <h2>Enter Student Details</h2>
+                        <div class="form-grid">
+                            <input id="usn" placeholder="USN (optional)" />
+                            <input id="sem" type="number" min="1" max="8" placeholder="Semester (1-8)" />
+                            <input id="branch" value="CSE" placeholder="Branch" />
+
+                            <div class="subject-container">
+                                <select id="subjectSelect">
+                                    <option value="">-- Select Subject --</option>
+                                </select>
+                                <input id="subjectInput" placeholder="Or type subject & press Enter" />
+                            </div>
+
+                            <input id="internal1" type="number" min="0" max="50" placeholder="Internal 1 (0-50)" />
+                            <input id="internal2" type="number" min="0" max="50" placeholder="Internal 2 (0-50)" />
+                            <input id="assign1" type="number" min="0" max="10" placeholder="Assignment 1 (0-10)" />
+                            <input id="assign2" type="number" min="0" max="10" placeholder="Assignment 2 (0-10)" />
+                            <input id="attendance" type="number" min="0" max="100" placeholder="Attendance (0-100%)" />
+                            <input id="prevMarks" type="number" placeholder="Previous Sem Marks (800/900)" />
+                        </div>
+
+                        <div class="form-actions">
+                            <button id="saveBtn" class="btn btn-primary">Save & Predict</button>
+                            <button id="clearFormBtn" class="btn btn-secondary">Clear</button>
+                            <button id="downloadPdfBtn" class="btn btn-accent">Download PDF</button>
+                        </div>
+
+                        <div class="prediction-display">
+                            <div class="prediction-item">Score: <span id="scoreVal">-</span></div>
+                            <div class="prediction-item">Performance: <span id="gradeVal">-</span></div>
+                            <div class="prediction-item">Result: <span id="resultVal">-</span></div>
+                        </div>
+                    </section>
+
+                    <!-- MAIN CHART -->
+                    <section class="card chart-card">
+                        <h3>Top Predictions</h3>
+                        <div class="chart-container">
+                            <canvas id="chartCanvas"></canvas>
+                        </div>
+                    </section>
+
+                </div>
+            </section>
+
+            <!-- RECORDS SCREEN -->
+            <section id="records" class="view">
+                <section class="card table-card">
+                    <h3>Saved Records</h3>
+                    <div class="table-container">
+                        <table id="recordsTable" class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>USN</th>
+                                    <th>SEM</th>
+                                    <th>Branch</th>
+                                    <th>Subject</th>
+                                    <th>Score</th>
+                                    <th>Performance</th>
+                                    <th>Result</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </section>
+            </section>
+
+            <!-- REPORTS SCREEN -->
+            <section id="reports" class="view">
+                <section class="card reports-section">
+                    <header class="reports-header">
+                        <h2>Analytics & Reports</h2>
+                        <p class="subtitle">Insights from saved records (LocalStorage)</p>
+                    </header>
+
+                    <div class="reports-grid">
+                        <div class="report-card">
+                            <h4>Highest Scorers</h4>
+                            <canvas id="chartTopScorers"></canvas>
+                        </div>
+                        <div class="report-card">
+                            <h4>Avg by Semester</h4>
+                            <canvas id="chartAvgBySem"></canvas>
+                        </div>
+                        <div class="report-card">
+                            <h4>Pass vs Fail</h4>
+                            <canvas id="chartPassFail"></canvas>
+                        </div>
+                        <div class="report-card">
+                            <h4>Top Subjects</h4>
+                            <canvas id="chartTopSubjects"></canvas>
+                        </div>
+                        <div class="report-card report-card-wide">
+                            <h4>Performance Trend</h4>
+                            <canvas id="chartTrend"></canvas>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <footer class="app-footer">
+                <small>Data stored locally in browser • LocalStorage</small>
+            </footer>
+
+        </main>
+    </div>
+</body>
+
+</html>
